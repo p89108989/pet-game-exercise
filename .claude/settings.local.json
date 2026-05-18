@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat \"C:\\\\Users\\\\p8810\\\\.claude\\\\claude_desktop_config.json\" 2>&1)",
+      "Read(//c/Users/p8810/.claude/**)",
+      "Bash(ls \"C:\\\\Users\\\\p8810\\\\.claude\\\\\" 2>&1)",
+      "Read(//c/Users/p8810/**)",
+      "PowerShell(ls $env:USERPROFILE\\\\.claude\\\\ 2>&1)"
+    ]
+  }
+}
