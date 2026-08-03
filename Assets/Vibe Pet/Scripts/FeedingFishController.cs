@@ -20,6 +20,10 @@ public class FeedingFishController : MonoBehaviour, IWorldItem
     [Range(0.5f, 5f)]
     [SerializeField] private float eatDuration = 2f;
 
+    [Header("Dialogue")]
+    [Tooltip("咀嚼食物時隨機顯示的狀聲詞")]
+    [SerializeField] private string[] eatDialogues = { "喀滋喀滋...", "嗯嗯～好好吃！" };
+
     private Camera mainCamera;
     private Vector3 dragOffset;
 
@@ -72,6 +76,9 @@ public class FeedingFishController : MonoBehaviour, IWorldItem
         if (petAnimator != null) petAnimator.enabled = false;
         if (petRenderer != null && eatSprite != null) petRenderer.sprite = eatSprite;
         if (petAudio    != null && eatSound  != null) petAudio.PlayOneShot(eatSound);
+
+        if (eatDialogues != null && eatDialogues.Length > 0)
+            DialogueBubbleUI.Instance?.ShowMessage(eatDialogues[Random.Range(0, eatDialogues.Length)]);
 
         if (petMono != null)
             petMono.StartCoroutine(RestoreAfterEat(petCollider, petAnimator, eatDuration));

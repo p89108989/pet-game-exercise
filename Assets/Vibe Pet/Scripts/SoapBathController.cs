@@ -31,6 +31,10 @@ public class SoapBathController : MonoBehaviour, IWorldItem
     [Range(0.1f, 3f)]
     [SerializeField] private float bubbleSpawnRadius = 0.8f;
 
+    [Header("Dialogue")]
+    [Tooltip("開始洗澡時顯示的台詞")]
+    [SerializeField] private string bathDialogue = "好開心～好舒服～";
+
     private Camera mainCamera;
     private Vector3 startPosition;
     private Vector3 dragOffset;
@@ -91,6 +95,9 @@ public class SoapBathController : MonoBehaviour, IWorldItem
         // 暫停動畫並切換為搓澡圖片
         if (petAnimator != null) petAnimator.enabled = false;
         if (petRenderer != null && bathSprite != null) petRenderer.sprite = bathSprite;
+
+        if (!string.IsNullOrEmpty(bathDialogue))
+            DialogueBubbleUI.Instance?.ShowMessage(bathDialogue);
 
         // 搓澡期間持續隨機生成泡泡
         float elapsed = 0f;
